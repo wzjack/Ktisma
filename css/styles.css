@@ -1,5 +1,9 @@
 /* Ktisma Capital Group: styles
-   Contents:  1 Brand tokens   2 Base   3 Logo   4 Hero   5 Quiz card   6 Form   7 Content sections   8 Icons ("What we do")   9 Footer   10 Motion
+   Contents:  1 Brand tokens   2 Base   3 Logo   4 Hero   6 Forms and buttons   7 Content sections   8 Icons ("What we do")   9 Footer   10 Motion
+              11 Navigation   12 Page hero (inner pages)   13 Page content   14 Cards (properties, people, contact, steps)   15 CTA band
+              16 Button variants and hero actions
+   (Section 5 was the qualification quiz card. The quiz was removed, and the remaining
+   sections keep their original numbers so existing references still hold.)
    To change brand colors or fonts, edit the :root block just below. */
 
 /* 1 Brand tokens */
@@ -14,7 +18,6 @@
   --ivory: #F7F3E9;
   --card: #ffffff;
   --line: #D9D2C3;
-  --track: #E8E2D4;
   --muted: #5B6273;
   --error: #B3261E;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -44,8 +47,6 @@ a { color: inherit; }
 /* 4 Hero */
 .hero { position: relative; background: var(--navy); color: var(--ivory); padding-bottom: clamp(5.5rem, 10vw, 8rem); }
 .topbar { padding: clamp(1.25rem, 3vw, 2rem) 0; }
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; padding-top: clamp(1rem, 4vw, 3rem); }
-@media (min-width: 60rem) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
 h1 {
   margin: 0;
   font-family: var(--serif);
@@ -62,51 +63,9 @@ h1 {
 .courses .i { fill: var(--ivory); }
 .courses .g { fill: var(--gold-light); }
 
-/* 5 Quiz card */
-.card {
-  background: var(--card);
-  color: var(--navy);
-  border-radius: 6px;
-  border-top: 3px solid var(--gold);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.5);
-}
-.progress { height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; }
-.progress > span { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.3s ease; }
-.step-label { margin: 1rem 0 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--gold-ink); }
-.q { margin: 0 0 1.1rem; font-family: var(--serif); font-weight: 600; font-size: 1.7rem; line-height: 1.15; letter-spacing: 0; }
-.options { display: grid; gap: 0.65rem; }
-.opt {
-  width: 100%;
-  text-align: left;
-  padding: 0.9rem 1rem;
-  font: inherit;
-  color: inherit;
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.opt:hover { border-color: var(--gold); background: #FBF9F4; }
-.opt[aria-pressed="true"] { border-color: var(--navy); background: var(--ivory); font-weight: 600; }
-.privacy { margin: 1.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
-.back {
-  margin-top: 0.75rem;
-  padding: 0;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.back:hover { color: var(--navy); }
-.notice { padding: 1rem; background: #F7EFDC; border-radius: 4px; border: 1px solid #E3D2AA; }
-
-/* 6 Form */
+/* 6 Forms and buttons */
+/* No page carries a form at the moment. These styles are kept because .btn is used
+   everywhere, and so a form added later (a contact form, say) is styled on arrival. */
 form { display: grid; gap: 0.9rem; }
 .row { display: grid; gap: 0.9rem; }
 @media (min-width: 30rem) { .row { grid-template-columns: 1fr 1fr; } }
@@ -194,7 +153,7 @@ footer p a:hover { color: var(--gold-light); }
 /* 10 Motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .progress > span, .opt, .btn { transition: none; }
+  .btn { transition: none; }
 }
 /* One moment of motion: the bands under the hero build up from the base on page load */
 @media (prefers-reduced-motion: no-preference) {
@@ -205,3 +164,128 @@ footer p a:hover { color: var(--gold-light); }
   .courses rect:nth-child(5) { animation-delay: 0.28s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* 11 Navigation */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.nav a {
+  display: block;
+  padding: 0.35rem 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #C9CFDB;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav a:hover { color: var(--ivory); border-bottom-color: var(--gold-light); }
+.nav a[aria-current="page"] { color: var(--ivory); border-bottom-color: var(--gold-light); }
+
+/* 12 Page hero (inner pages) */
+.hero--page { padding-bottom: clamp(4.5rem, 8vw, 6.5rem); }
+.page-head { max-width: 46rem; padding-top: clamp(1.5rem, 5vw, 3.5rem); }
+.hero--page h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+.eyebrow { margin: 0 0 1rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
+.hero--page .sub { max-width: 38rem; }
+
+/* 13 Page content */
+.prose { max-width: 42rem; }
+.prose p { margin: 1.1rem 0 0; }
+.prose p:first-child { margin-top: 0; }
+/* A .prose column straight after a heading needs the gap a .lead would have given it. */
+.block-head + .prose { margin-top: 1.5rem; }
+.prose strong { font-weight: 600; }
+h3 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
+.block-head { max-width: 46rem; }
+.grid-2 { display: grid; gap: 2rem; margin-top: 2.25rem; }
+@media (min-width: 48rem) { .grid-2 { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.note { margin-top: 2.5rem; padding: 1.1rem 1.25rem; background: #F2EEE2; border-left: 2px solid var(--gold); color: var(--muted); font-size: 0.9rem; }
+.note p { margin: 0 0 0.6rem; }
+.note p:last-child { margin-bottom: 0; }
+.pill { display: inline-block; margin: 0; padding: 0.3rem 0.65rem; background: var(--ivory); border: 1px solid var(--line); border-radius: 999px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); }
+
+/* 14 Cards: properties, people, contact, steps */
+.panel { background: var(--card); border-top: 3px solid var(--gold); border-radius: 6px; padding: clamp(1.25rem, 3vw, 1.9rem); box-shadow: 0 18px 40px -28px rgba(14, 31, 59, 0.45); }
+
+.props { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+@media (min-width: 46rem) { .props { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 70rem) { .props { grid-template-columns: repeat(3, 1fr); } }
+.prop { display: flex; flex-direction: column; gap: 1rem; }
+.prop h3 { margin-top: 0.75rem; }
+.prop-where { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.prop-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line); }
+/* Each figure is its own column and the number is pushed to the bottom of it, so the
+   numbers stay on one line even when a label wraps to two (e.g. "Equity multiple"). */
+.prop-figs > div { display: flex; flex-direction: column; }
+.prop-figs dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.prop-figs dd { margin: auto 0 0; padding-top: 0.3rem; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.1; }
+.prop-note { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.prop-meta { margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+.people { display: grid; gap: 2rem; margin-top: 2.25rem; }
+@media (min-width: 48rem) { .people { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.person { display: flex; flex-direction: column; gap: 1rem; }
+.portrait { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--navy); border-radius: 6px; }
+.portrait img { width: clamp(5rem, 14vw, 7rem); height: auto; }
+.person h3 { font-size: 1.45rem; }
+.role { margin: 0.25rem 0 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); }
+.person p { margin: 0; color: var(--muted); }
+.person .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.person .facts li { padding-left: 1rem; border-left: 2px solid var(--gold); font-size: 0.92rem; color: var(--muted); }
+
+.contact-grid { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+@media (min-width: 44rem) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+.contact-card h3 { font-size: 1.1rem; }
+.contact-card p { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.contact-card a.big { display: inline-block; margin-top: 0.6rem; font-size: 1.05rem; font-weight: 600; color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--gold); }
+.contact-card a.big:hover { color: var(--gold-ink); }
+
+.steps { counter-reset: step; list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 1.75rem; }
+@media (min-width: 52rem) { .steps { grid-template-columns: repeat(2, 1fr); gap: 2.25rem 3rem; } }
+.steps li { counter-increment: step; padding-left: 3.5rem; position: relative; }
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.steps h3 { font-size: 1.1rem; }
+.steps p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* 15 CTA band */
+.cta { background: var(--navy); color: var(--ivory); padding: clamp(3rem, 6vw, 4.5rem) 0; }
+.cta h2, .cta .lead { color: var(--ivory); }
+.cta h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -0.005em; }
+.cta .lead { color: #C9CFDB; }
+.cta .btn { margin-top: 1.75rem; }
+.cta { --focus: var(--gold-light); }
+
+/* Footer navigation */
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.foot-nav a { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #D8DCE6; text-decoration: none; }
+.foot-nav a:hover { color: var(--gold-light); }
+
+/* Inline code (used for file and setting names in the editor notes) */
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #EBE6D8; padding: 0.1em 0.35em; border-radius: 3px; }
+
+/* Narrow phones: tighten the navigation so it stays on two lines at most */
+@media (max-width: 26rem) {
+  .nav { gap: 0.25rem 1rem; }
+  .nav a { font-size: 0.72rem; letter-spacing: 0.1em; }
+}
+
+/* 16 Button variants and hero actions */
+/* Gold fill: for buttons on navy (the hero and the CTA band). */
+.btn--gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.btn--gold:hover { background: var(--ivory); border-color: var(--ivory); color: var(--navy); }
+/* Outlined: the quieter second action next to a filled button on navy. */
+.btn--ghost { background: transparent; border-color: rgba(247, 243, 233, 0.45); color: var(--ivory); }
+.btn--ghost:hover { background: transparent; border-color: var(--ivory); color: var(--ivory); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }

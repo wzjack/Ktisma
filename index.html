@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Overview | Ktisma Capital</title>
-  <meta name="description" content="See if you qualify to review this multifamily development opportunity.">
+  <meta name="description" content="A private multifamily development offering for accredited investors.">
 
   <!-- Icons, manifest and browser color -->
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
@@ -29,24 +29,31 @@
 </head>
 <body>
 
-<!-- ===== Header and hero: logo, headline, qualification quiz ===== -->
+<!-- ===== Header and hero: logo, navigation, headline ===== -->
 <header class="hero">
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="./">
         <img class="logo" src="assets/logo/ktisma-logo-on-dark.svg" alt="Ktisma Capital Group" width="293" height="60">
       </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="./" aria-current="page">Overview</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="investments.html">Investments</a></li>
+          <li><a href="syndication.html">Syndication</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="hero-grid">
-      <div>
-        <h1>Access a [XX%] target IRR with a [luxury multifamily development] in [Your Market]</h1>
-        <p class="sub">See if you qualify below.</p>
-      </div>
-
-      <div class="card" id="quiz" aria-live="polite">
-        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-        <div id="quiz-body"><noscript>Please enable JavaScript to see if you qualify.</noscript></div>
-      </div>
+    <div class="page-head">
+      <h1>Access a [XX%] target IRR with a [luxury multifamily development] in [Your Market]</h1>
+      <p class="sub">A private multifamily offering for accredited investors. [One line on the
+        opportunity: the market, the business plan, or what makes the timing work.]</p>
+      <p class="hero-actions">
+        <a class="btn btn--gold" href="contact.html">Talk to us</a>
+        <a class="btn btn--ghost" href="investments.html">See the portfolio</a>
+      </p>
     </div>
   </div>
   <div class="courses" aria-hidden="true">
@@ -123,7 +130,7 @@
         <summary>Can I invest through a self-directed IRA?</summary>
         <p>Answer based on your structure, mention any tax considerations such as UBTI, and refer visitors to their custodian and tax advisor.</p>
       </details>
-      <p class="center" style="margin-top:2rem"><a class="btn" href="#quiz">See if you qualify</a></p>
+      <p class="center" style="margin-top:2rem"><a class="btn" href="contact.html">Get in touch</a></p>
     </div>
   </section>
 </main>
@@ -136,13 +143,18 @@
         <img class="logo" src="assets/logo/ktisma-logo-on-dark.svg" alt="Ktisma Capital Group" width="293" height="60">
       </a>
     </div>
+    <ul class="foot-nav">
+      <li><a href="./">Overview</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="investments.html">Investments</a></li>
+      <li><a href="syndication.html">Syndication</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
     <p>[Legal disclaimer. Have your securities counsel write this section. It should state who is making the offering, which exemption it relies on, that this page is not an offer to sell or a solicitation to buy securities, that projections are targets and not guarantees, and that private investments are illiquid and carry a risk of loss.]</p>
     <p>© <span id="year">2026</span> Ktisma Capital Group LLC. <a href="#">Terms</a> · <a href="#">Privacy</a></p>
   </div>
 </footer>
 
-<!-- Scripts: config.js first (settings and quiz questions), then quiz.js (logic) -->
-<script src="js/config.js"></script>
-<script src="js/quiz.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
